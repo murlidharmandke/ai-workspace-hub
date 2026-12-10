@@ -4,6 +4,13 @@ import { AppService } from './app.service.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { TypeOrmModule} from '@nestjs/typeorm'
+import { RoleModule } from './modules/role/role.module.js';
+import { PermissionsModule } from './modules/permissions/permissions.module.js';
+import { OrganizationsModule } from './modules/organizations/organizations.module.js';
+import { ProjectsModule } from './modules/projects/projects.module.js';
+import { DocumentsModule } from './modules/documents/documents.module.js';
+import { AiConversationModule } from './modules/ai_conversation/ai_conversation.module.js';
+import { RolePermissionsModule } from './modules/role_permissions/role_permissions.module.js';
 
 @Module({
   imports: [
@@ -20,6 +27,13 @@ import { TypeOrmModule} from '@nestjs/typeorm'
     }),
     UsersModule,
     AuthModule,
+    RoleModule,
+    PermissionsModule,
+    OrganizationsModule,
+    ProjectsModule,
+    DocumentsModule,
+    AiConversationModule,
+    RolePermissionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
