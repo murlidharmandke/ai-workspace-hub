@@ -5,9 +5,12 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
+import { AppLoggerService } from '../logger/app-logger.service';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
+  constructor(private readonly logger: AppLoggerService) {}
+
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse();
@@ -32,10 +35,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
     };
 
     // Log the error (you can replace with a logger service)
-    console.error({
+    this.logger.error('An error occurred', JSON.stringify({
       exception,
       ...errorResponse,
-    });
+    }));
 
     response.status(status).json(errorResponse);
   }

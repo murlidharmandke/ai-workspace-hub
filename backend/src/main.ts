@@ -1,9 +1,18 @@
-import { NestFactory } from '@nestjs/core';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
+import { ValidationPipe } from '@nestjs/common/pipes/index.js';
+import { setupSwagger } from './config/swagger.config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  )
+  setupSwagger(app);
   await app.listen(process.env.PORT ?? 3000);
-  app.useGlobalFilters(new (await import('./common/filters/all-exceptions.filter.js')).AllExceptionsFilter());
-}
+ }
 bootstrap();

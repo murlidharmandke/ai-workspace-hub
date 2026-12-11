@@ -11,9 +11,15 @@ import { ProjectsModule } from './modules/projects/projects.module.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
 import { AiConversationModule } from './modules/ai_conversation/ai_conversation.module.js';
 import { RolePermissionsModule } from './modules/role_permissions/role_permissions.module.js';
+import { LoggerModule } from './common/logger/logger.module.js';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
+import { ResponseInterceptor } from './common/interceptors/response.interceptor.js';
+import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
+    LoggerModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,
@@ -34,8 +40,14 @@ import { RolePermissionsModule } from './modules/role_permissions/role_permissio
     DocumentsModule,
     AiConversationModule,
     RolePermissionsModule,
+    HealthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,{
+    provide: APP_FILTER, useClass: AllExceptionsFilter
+  },
+{
+    provide: APP_INTERCEPTOR, useClass: ResponseInterceptor
+  }],
 })
 export class AppModule {}
