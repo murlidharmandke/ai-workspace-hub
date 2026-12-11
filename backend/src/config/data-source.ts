@@ -1,10 +1,7 @@
-import 'dotenv/config';
 import 'reflect-metadata';
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { DataSource } from 'typeorm';
 
-const configDirectory = dirname(fileURLToPath(import.meta.url));
+const configDirectory = __dirname;
 
 export const AppDataSource = new DataSource({
   type: 'postgres',

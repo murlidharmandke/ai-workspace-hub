@@ -1,6 +1,6 @@
 import {Column, Entity , PrimaryGeneratedColumn, UpdateDateColumn, CreateDateColumn, ManyToOne, JoinColumn} from 'typeorm';
-import { User } from '../../users/entities/user.entity.js';
-import { Project } from '../../projects/entities/project.entity.js';
+import { User } from '../../users/entities/user.entity';
+import { Project } from '../../projects/entities/project.entity';
 
 @Entity('ai_conversations')
 export class AiConversation {
