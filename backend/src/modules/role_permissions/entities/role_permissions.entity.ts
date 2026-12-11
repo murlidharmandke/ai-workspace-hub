@@ -1,6 +1,6 @@
 import {Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, PrimaryGeneratedColumn} from "typeorm";
-import { Role } from "../../role/entities/role.entity.js";
-import { Permission } from "../../permissions/entities/permissions.entity.js";
+import { Role } from "../../role/entities/role.entity";
+import { Permission } from "../../permissions/entities/permissions.entity";
 
 @Entity('role_permissions')
 export class RolePermission {

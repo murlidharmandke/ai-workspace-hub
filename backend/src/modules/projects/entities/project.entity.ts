@@ -7,8 +7,8 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { User } from '../../users/entities/user.entity.js';
-import { Organization } from '../../organizations/entities/organizations.entity.js';
+import { User } from '../../users/entities/user.entity';
+import { Organization } from '../../organizations/entities/organizations.entity';
 
 @Entity('projects')
 export class Project {
