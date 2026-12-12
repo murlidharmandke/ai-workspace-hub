@@ -1,7 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 
-@Controller('health')
+@Controller({
+    path: 'health',
+    version: '1',
+})
 export class HealthController {
 
     @Get()
