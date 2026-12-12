@@ -15,4 +15,8 @@ describe('HealthController', () => {
   it('should be defined', () => {
     expect(controller).toBeDefined();
   });
+
+  it('should return a healthy status', () => {
+    expect(controller.checkHealth()).toEqual({ status: 'healthy' });
+  });
 });

@@ -1,0 +1,37 @@
+import { validateEnvironment } from './environment.validation.js';
+
+describe('validateEnvironment', () => {
+  it('returns parsed environment values', () => {
+    expect(
+      validateEnvironment({
+        NODE_ENV: 'test',
+        PORT: '4000',
+        DB_HOST: 'localhost',
+        DB_PORT: '5432',
+        DB_USERNAME: 'postgres',
+        DB_PASSWORD: 'secret',
+        DB_NAME: 'workspace',
+      }),
+    ).toEqual({
+      NODE_ENV: 'test',
+      PORT: 4000,
+      DB_HOST: 'localhost',
+      DB_PORT: 5432,
+      DB_USERNAME: 'postgres',
+      DB_PASSWORD: 'secret',
+      DB_NAME: 'workspace',
+    });
+  });
+
+  it('rejects missing required database settings', () => {
+    expect(() =>
+      validateEnvironment({
+        NODE_ENV: 'test',
+        DB_HOST: 'localhost',
+        DB_PORT: '5432',
+        DB_USERNAME: 'postgres',
+        DB_NAME: 'workspace',
+      }),
+    ).toThrow('DB_PASSWORD is required');
+  });
+});
