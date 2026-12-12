@@ -31,6 +31,15 @@
 $ npm install
 ```
 
+## Environment configuration
+
+Copy `.env.example` to `.env` and update the values for your local environment.
+The application validates required database settings at startup.
+
+```bash
+$ cp .env.example .env
+```
+
 ## Compile and run the project
 
 ```bash
