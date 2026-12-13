@@ -7,6 +7,7 @@ describe('AuthController', () => {
   let controller: AuthController;
   const authService = {
     register: vi.fn(),
+    login: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -40,5 +41,29 @@ describe('AuthController', () => {
 
     await expect(controller.register(registration)).resolves.toBe(result);
     expect(authService.register).toHaveBeenCalledWith(registration);
+  });
+
+  it('logs in a user through the auth service', async () => {
+    const login = {
+      email: 'murlidhar@example.com',
+      password: 'StrongPassword1!',
+    };
+    const result = {
+      access_token: 'signed-token',
+      user: { id: 1, email: login.email },
+    };
+    authService.login.mockResolvedValue(result);
+
+    await expect(controller.login(login)).resolves.toBe(result);
+    expect(authService.login).toHaveBeenCalledWith(
+      login.email,
+      login.password,
+    );
+  });
+
+  it('returns the authenticated user profile', () => {
+    const user = { userId: 1, username: 'Murlidhar' };
+
+    expect(controller.profile({ user })).toBe(user);
   });
 });

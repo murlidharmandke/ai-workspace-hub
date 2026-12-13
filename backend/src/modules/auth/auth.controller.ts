@@ -1,5 +1,16 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Request,
+  UseGuards,
+} from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { RegisterDTO } from '../users/dto/register.dto';
+import { LoginDTO } from './dto/login.dto';
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -14,8 +25,14 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  login(@Body() body: { email: string; password: string }) {
+  login(@Body() body: LoginDTO) {
     const { email, password } = body;
     return this.authService.login(email, password);
+  }
+
+  @Get('profile')
+  @UseGuards(AuthGuard('jwt'))
+  profile(@Request() request: { user: unknown }) {
+    return request.user;
   }
 }

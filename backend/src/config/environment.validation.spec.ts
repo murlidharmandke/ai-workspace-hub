@@ -11,6 +11,7 @@ describe('validateEnvironment', () => {
         DB_USERNAME: 'postgres',
         DB_PASSWORD: 'secret',
         DB_NAME: 'workspace',
+        JWT_SECRET: 'test-secret',
       }),
     ).toEqual({
       NODE_ENV: 'test',
@@ -20,6 +21,7 @@ describe('validateEnvironment', () => {
       DB_USERNAME: 'postgres',
       DB_PASSWORD: 'secret',
       DB_NAME: 'workspace',
+      JWT_SECRET: 'test-secret',
     });
   });
 
@@ -31,6 +33,7 @@ describe('validateEnvironment', () => {
         DB_PORT: '5432',
         DB_USERNAME: 'postgres',
         DB_NAME: 'workspace',
+        JWT_SECRET: 'test-secret',
       }),
     ).toThrow('DB_PASSWORD is required');
   });
