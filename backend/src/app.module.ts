@@ -38,7 +38,7 @@ import { validateEnvironment } from './config/environment.validation.js';
         database: configService.getOrThrow<string>('DB_NAME'),
         autoLoadEntities: true,
         applicationName: 'ai-workspace-hub',
-        synchronize: true,
+        synchronize: false,
       }),
     }),
     UsersModule,
