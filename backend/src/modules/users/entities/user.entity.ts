@@ -1,4 +1,11 @@
-import  {Column, Entity, PrimaryGeneratedColumn} from 'typeorm';
+import {
+    Column,
+    Entity,
+    JoinColumn,
+    ManyToOne,
+    PrimaryGeneratedColumn,
+} from 'typeorm';
+import { Organization } from '../../organizations/entities/organizations.entity';
 
 @Entity('users')
 export class User {
@@ -16,6 +23,13 @@ export class User {
 
     @Column({ nullable: true })
     roleId: number;
+
+    @Column({ name: 'organization_id', type: 'uuid', nullable: true })
+    organizationId: string | null;
+
+    @ManyToOne(() => Organization, { nullable: true })
+    @JoinColumn({ name: 'organization_id' })
+    organization: Organization | null;
 
     @Column({ default: true })
     isActive: boolean;
