@@ -62,6 +62,18 @@ export class UsersService {
     return publicUser;
   }
 
+  async findById(id: number): Promise<Omit<User, 'password'> | null> {
+    const user = await this.usersRepository.findOne({
+      where: { id },
+    });
+    if (!user) {
+      return null;
+    }
+
+    const { password: _password, ...publicUser } = user;
+    return publicUser;
+  }
+
   private isUniqueViolation(error: unknown): boolean {
     if (!(error instanceof QueryFailedError)) {
       return false;

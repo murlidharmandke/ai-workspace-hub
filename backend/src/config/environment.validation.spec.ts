@@ -12,6 +12,7 @@ describe('validateEnvironment', () => {
         DB_PASSWORD: 'secret',
         DB_NAME: 'workspace',
         JWT_SECRET: 'test-secret',
+        JWT_REFRESH_SECRET: 'refresh-secret',
       }),
     ).toEqual({
       NODE_ENV: 'test',
@@ -22,6 +23,9 @@ describe('validateEnvironment', () => {
       DB_PASSWORD: 'secret',
       DB_NAME: 'workspace',
       JWT_SECRET: 'test-secret',
+      JWT_REFRESH_SECRET: 'refresh-secret',
+      JWT_ACCESS_EXPIRES_IN: '15m',
+      JWT_REFRESH_EXPIRES_IN: '7d',
     });
   });
 

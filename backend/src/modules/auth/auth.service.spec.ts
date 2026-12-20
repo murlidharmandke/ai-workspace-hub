@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { RegisterDTO } from '../users/dto/register.dto';
 import { UsersService } from '../users/users.service';
@@ -9,9 +10,22 @@ describe('AuthService', () => {
   const usersService = {
     register: vi.fn(),
     login: vi.fn(),
+    findById: vi.fn(),
   };
   const jwtService = {
     signAsync: vi.fn(),
+    verifyAsync: vi.fn(),
+  };
+  const configService = {
+    getOrThrow: vi.fn((key: string) => {
+      const values: Record<string, string> = {
+        JWT_SECRET: 'test-secret',
+        JWT_REFRESH_SECRET: 'test-refresh-secret',
+        JWT_ACCESS_EXPIRES_IN: '15m',
+        JWT_REFRESH_EXPIRES_IN: '7d',
+      };
+      return values[key];
+    }),
   };
 
   beforeEach(async () => {
@@ -27,6 +41,10 @@ describe('AuthService', () => {
         {
           provide: JwtService,
           useValue: jwtService,
+        },
+        {
+          provide: ConfigService,
+          useValue: configService,
         },
       ],
     }).compile();
@@ -59,7 +77,9 @@ describe('AuthService', () => {
       email: 'murlidhar@example.com',
     };
     usersService.login.mockResolvedValue(user);
-    jwtService.signAsync.mockResolvedValue('signed-token');
+    jwtService.signAsync
+      .mockResolvedValueOnce('signed-token')
+      .mockResolvedValueOnce('refresh-token');
 
     await expect(
       service.login(
@@ -68,11 +88,30 @@ describe('AuthService', () => {
       ),
     ).resolves.toEqual({
       access_token: 'signed-token',
+      refresh_token: 'refresh-token',
       user,
     });
-    expect(jwtService.signAsync).toHaveBeenCalledWith({
+    expect(jwtService.signAsync).toHaveBeenCalledTimes(2);
+  });
+
+  it('issues a new token pair for a valid refresh token', async () => {
+    const user = {
+      id: 1,
+      name: 'Murlidhar',
+      email: 'murlidhar@example.com',
+    };
+    jwtService.verifyAsync.mockResolvedValue({
       sub: user.id,
-      username: user.name,
+      type: 'refresh',
+    });
+    usersService.findById.mockResolvedValue(user);
+    jwtService.signAsync
+      .mockResolvedValueOnce('new-access-token')
+      .mockResolvedValueOnce('new-refresh-token');
+
+    await expect(service.refresh('old-refresh-token')).resolves.toEqual({
+      access_token: 'new-access-token',
+      refresh_token: 'new-refresh-token',
     });
   });
 });

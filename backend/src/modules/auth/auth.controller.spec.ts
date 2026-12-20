@@ -8,6 +8,7 @@ describe('AuthController', () => {
   const authService = {
     register: vi.fn(),
     login: vi.fn(),
+    refresh: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -64,5 +65,18 @@ describe('AuthController', () => {
     const user = { userId: 1, username: 'Murlidhar' };
 
     expect(controller.profile({ user })).toBe(user);
+  });
+
+  it('refreshes a token pair through the auth service', async () => {
+    const result = {
+      access_token: 'new-access-token',
+      refresh_token: 'new-refresh-token',
+    };
+    authService.refresh.mockResolvedValue(result);
+
+    await expect(
+      controller.refresh({ refreshToken: 'old-refresh-token' }),
+    ).resolves.toBe(result);
+    expect(authService.refresh).toHaveBeenCalledWith('old-refresh-token');
   });
 });

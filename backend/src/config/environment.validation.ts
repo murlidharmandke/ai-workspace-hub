@@ -7,6 +7,9 @@ export interface EnvironmentVariables {
   DB_PASSWORD: string;
   DB_NAME: string;
   JWT_SECRET: string;
+  JWT_REFRESH_SECRET: string;
+  JWT_ACCESS_EXPIRES_IN: string;
+  JWT_REFRESH_EXPIRES_IN: string;
 }
 
 function getRequiredString(
@@ -37,6 +40,17 @@ function getPort(
   return port;
 }
 
+function getString(
+  config: Record<string, unknown>,
+  key: string,
+  defaultValue: string,
+): string {
+  const value = config[key];
+  return typeof value === 'string' && value.trim().length > 0
+    ? value
+    : defaultValue;
+}
+
 export function validateEnvironment(
   config: Record<string, unknown>,
 ): EnvironmentVariables {
@@ -50,6 +64,8 @@ export function validateEnvironment(
     throw new Error('NODE_ENV must be development, production, or test');
   }
 
+  const jwtSecret = getRequiredString(config, 'JWT_SECRET');
+
   return {
     NODE_ENV: nodeEnv,
     PORT: getPort(config, 'PORT', 3000),
@@ -58,6 +74,21 @@ export function validateEnvironment(
     DB_USERNAME: getRequiredString(config, 'DB_USERNAME'),
     DB_PASSWORD: getRequiredString(config, 'DB_PASSWORD'),
     DB_NAME: getRequiredString(config, 'DB_NAME'),
-    JWT_SECRET: getRequiredString(config, 'JWT_SECRET'),
+    JWT_SECRET: jwtSecret,
+    JWT_REFRESH_SECRET: getString(
+      config,
+      'JWT_REFRESH_SECRET',
+      jwtSecret,
+    ),
+    JWT_ACCESS_EXPIRES_IN: getString(
+      config,
+      'JWT_ACCESS_EXPIRES_IN',
+      '15m',
+    ),
+    JWT_REFRESH_EXPIRES_IN: getString(
+      config,
+      'JWT_REFRESH_EXPIRES_IN',
+      '7d',
+    ),
   };
 }
