@@ -25,9 +25,8 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  login(@Body() body: LoginDTO) {
-    const { email, password } = body;
-    return this.authService.login(email, password);
+  login(@Body() dto: LoginDTO, @Request() request: { ip: string }) {
+    return this.authService.login(dto, request.ip);
   }
 
   @Get('profile')

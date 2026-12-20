@@ -54,11 +54,10 @@ describe('AuthController', () => {
     };
     authService.login.mockResolvedValue(result);
 
-    await expect(controller.login(login)).resolves.toBe(result);
-    expect(authService.login).toHaveBeenCalledWith(
-      login.email,
-      login.password,
-    );
+    await expect(
+      controller.login(login, { ip: '127.0.0.1' }),
+    ).resolves.toBe(result);
+    expect(authService.login).toHaveBeenCalledWith(login, '127.0.0.1');
   });
 
   it('returns the authenticated user profile', () => {

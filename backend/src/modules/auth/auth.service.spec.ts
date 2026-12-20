@@ -62,7 +62,10 @@ describe('AuthService', () => {
     jwtService.signAsync.mockResolvedValue('signed-token');
 
     await expect(
-      service.login(user.email, 'StrongPassword1!'),
+      service.login(
+        { email: user.email, password: 'StrongPassword1!' },
+        '127.0.0.1',
+      ),
     ).resolves.toEqual({
       access_token: 'signed-token',
       user,

@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { QueryFailedError, Repository } from 'typeorm';
 import { RegisterDTO } from './dto/register.dto';
+import { LoginDTO } from '../auth/dto/login.dto';
 import { User } from './entities/user.entity';
 
 @Injectable()
@@ -43,17 +44,16 @@ export class UsersService {
   }
 
   async login(
-    email: string,
-    password: string,
+    loginDTO: LoginDTO,
   ): Promise<Omit<User, 'password'>> {
     const user = await this.usersRepository.findOne({
-      where: { email },
+      where: { email: loginDTO.email },
     });
     if (!user) {
       throw new ConflictException('Invalid email or password');
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(loginDTO.password, user.password);
     if (!isMatch) {
       throw new ConflictException('Invalid email or password');
     }
